@@ -1,0 +1,18 @@
+{
+  "name": "hermes",
+  "version": "1.0.0",
+  "description": "love.js allows you to run LÖVE 11.5 apps and games on the web. The 2dengine version of love.js can run .love files directly, without building or node.js. love.js is based on the previous work by Davidobot and Tanner Rogalsky using Emscripten.",
+  "main": "player.js",
+  "scripts": {
+    "dev": "node web/watch.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "chokidar": "^5.0.0"
+  }
+}

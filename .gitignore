@@ -1,0 +1,12 @@
+# Node.js dependencies
+node_modules/
+package-lock.json
+
+# Web player generated files
+web/nogame.love
+
+# Mac/OSX
+.DS_Store
+
+# Language Server
+.luacats/
