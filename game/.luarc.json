@@ -1,7 +1,7 @@
 {
     "workspace": {
         "library": [
-            ".luacats/love2d"
+            "../.luacats/love2d"
         ],
         "checkThirdParty": false
     }

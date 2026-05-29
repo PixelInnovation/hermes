@@ -26,7 +26,7 @@ function rebuildZippedGame() {
     console.log("[Love2D Web] Rebuilding nogame.love...");
     
     // Create the package cleanly
-    const child = exec("rm -f web/nogame.love && zip -9 -r web/nogame.love . -x 'web/*' 'node_modules/*' '.git/*' '*package*' '.lu*' 'watch.js'", (err, stdout, stderr) => {
+    const child = exec("rm -f web/nogame.love && cd game && zip -9 -r ../web/nogame.love .", (err, stdout, stderr) => {
         if (err) {
             console.error("[Love2D Web] Build Error:", err);
             return;
@@ -47,10 +47,9 @@ function debouncedRebuild() {
     timer = setTimeout(rebuildZippedGame, 200);
 }
 
-// Watch the current directory directly (ignoring web and node_modules)
-chokidar.watch(".", {
-    ignoreInitial: true,
-    ignored: (path) => path.includes('web') || path.includes('node_modules') || path.includes('.git') || path.includes('package')
+// Watch the game directory directly
+chokidar.watch("game", {
+    ignoreInitial: true
 })
     .on("all", debouncedRebuild);
 
